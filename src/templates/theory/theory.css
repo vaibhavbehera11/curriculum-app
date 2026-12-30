@@ -1,0 +1,52 @@
+/* Styles for the theory form's own tables. Shared styles are in shared/document.css. */
+/* Look of individual tables */
+.doc .info th, .doc .info td { padding-top: 7pt; }
+.doc .info .r2 > * { height: 22pt; }
+.doc .info td[rowspan] { padding-top: 9pt; }
+.doc .info img { width: 88pt; height: 79pt; }
+.doc .desc p { margin-bottom: 14pt; }
+.doc .desc p:last-child { margin-bottom: 0; }
+.doc .cos th, .doc .cos td { height: 24pt; }
+.doc .matrix th, .doc .matrix td { padding: 6pt 2pt 4pt; }
+.doc .matrix .m-title > * { padding-left: 5pt; }
+.doc .scheme th, .doc .scheme td { text-align: center; padding-top: 1pt; padding-bottom: 2pt; }
+.doc .lo th, .doc .lo td { padding: 5pt 5pt 3pt; }
+.doc .lo .lo-head th { font-size: 10.7pt; }
+.doc .lo .module-row > th { height: 22pt; }
+.doc .lo td p { margin-bottom: 8pt; }
+.doc .weight th { text-align: center; padding: 2pt; }
+.doc .weight td { text-align: center; vertical-align: middle; height: 18pt; }
+.doc .weight td:first-child { text-align: left; }
+.doc .res th, .doc .res td { padding-top: 1pt; padding-bottom: 2pt; }
+.doc table.weight, .doc table.res { margin-bottom: 0; }
+
+/* Section J: hidden lines make separate cells look merged */
+.doc .lo .open-top { border-top: 0; }
+.doc .lo .open-bottom { border-bottom: 0; }
+
+@media print {
+  .doc .info th, .doc .info td { padding-top: 3pt; }
+  .doc .info .r1 > * { height: 22pt; }
+  .doc .info .r2 > * { height: 30pt; }
+  .doc .info tbody tr:nth-child(5) > * { height: 47pt; }
+  .doc .info td[rowspan] { padding-top: 9pt; }
+  .doc .desc p { margin-bottom: 13.8pt; }
+  .doc .cos th, .doc .cos td { height: 33pt; padding-top: 3pt; }
+  .doc .matrix th, .doc .matrix td { padding: 4pt 2pt 0; height: 21pt; }
+  .doc .matrix .m-title > * { height: 26pt; padding-top: 6pt; padding-left: 5.4pt; }
+  .doc .matrix .m-group > *, .doc .matrix .m-names > * { height: 33pt; }
+  .doc .matrix .m-avg > * { height: 33pt; vertical-align: middle; }
+  .doc .scheme th, .doc .scheme td { height: 15pt; padding: 0 3pt; vertical-align: middle; }
+  .doc .lo th, .doc .lo td { padding: 4pt 5.4pt 2pt; }
+  .doc .lo .lo-head th { font-size: 11pt; line-height: 12.6pt; }
+  .doc .lo .module-row > th { height: 27pt; }
+  .doc .lo td p { margin-bottom: 13pt; }
+  .doc .lo .ped { padding-left: 3pt; padding-right: 1pt; }
+  .doc .self th, .doc .self td { height: 22pt; padding-top: 6pt; padding-bottom: 3pt; }
+  .doc .weight th { padding: 0 2pt; }
+  .doc .weight td { height: 27pt; }
+  .doc .res th, .doc .res td { padding-top: 0; padding-bottom: 0; }
+  .doc table.weight, .doc table.res { margin-bottom: 0; }
+  /* short fixed-height rows move whole, so a page never gets just an empty sliver of a row */
+  .doc .heading tr, .doc .matrix tr, .doc .scheme tr, .doc .weight tr { break-inside: avoid; }
+}

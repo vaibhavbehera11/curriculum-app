@@ -1,0 +1,25 @@
+body { margin: 0; background: #eef0f3; font-family: system-ui, sans-serif; }
+.toolbar {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  padding: 10px 20px; background: #fff; border-bottom: 1px solid #d5d9df;
+}
+button { padding: 6px 14px; border: 1px solid #b8bec7; border-radius: 4px; background: #fff; cursor: pointer; }
+button.active { background: #1f4e8c; border-color: #1f4e8c; color: #fff; }
+.toolbar span { margin-left: auto; font-size: 13px; color: #666; }
+
+.warnings { max-width: 860px; margin: 16px auto; }
+.warnings { background: #fff4d6; border: 1px solid #e5c158; border-radius: 6px; padding: 12px 32px; font-size: 14px; }
+
+.sheet { width: 159.2mm; margin: 20px auto; padding: 25.4mm; background: #fff; box-shadow: 0 1px 6px #0002; }
+
+/* Editing directly on the document (screen only) */
+@media screen {
+  .print-only { display: none !important; }
+  .edit { white-space: pre-wrap; background: #fff8d6; outline: none; cursor: text; }
+  .edit:focus { background: #fff; box-shadow: 0 0 0 2px #1f4e8c; }
+  .edit:empty { display: inline-block; min-width: 24px; min-height: 1em; }
+  .edit:empty::before { content: attr(data-placeholder); color: #999; font-weight: normal; }
+  td select { width: 100%; border: 0; padding: 0; background: #fff8d6; font: inherit; appearance: none; text-align: center; cursor: pointer; }
+  .doc-btn { padding: 0 6px; margin: 2px 2px 2px 0; font: 11px system-ui, sans-serif; color: #1f4e8c; }
+}

@@ -1,0 +1,63 @@
+/* The document itself. Sizes are in pt so the screen and the PDF agree. */
+.doc {
+  font-family: 'Times New Roman', 'Liberation Serif', serif;
+  font-size: 11.7pt;
+  line-height: 13.35pt;
+  color: #000;
+}
+.doc table {
+  width: 100%;                     /* the width between the margins, borders included */
+  box-sizing: border-box;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin: 0 0 14pt;
+}
+.doc th, .doc td {
+  border: 0.75pt solid #000;
+  padding: 4pt 5pt;
+  vertical-align: top;
+  text-align: left;
+  font-weight: normal;
+  overflow-wrap: break-word;
+}
+.doc th, .doc b { font-weight: bold; }
+.doc p { margin: 0; }
+.doc .c { text-align: center; }
+.doc .j { text-align: justify; }
+.doc .mid { vertical-align: middle; }
+.doc .stretch { text-align-last: justify; }
+
+/* Zero-height rows that repeat on each page, only to close the table edges.
+   They hold no text, so column headings are not repeated. */
+.doc thead.edge, .doc tfoot.edge { break-inside: avoid; }
+.doc table .edge td { height: 0; padding: 0; line-height: 0; border-width: 0; }
+.doc table thead.edge td { border-bottom-width: 0.75pt; }
+.doc table tfoot.edge td { border-top-width: 0.75pt; }
+.doc .heading th { padding: 6pt 5pt; }
+.doc col { width: var(--screen); }
+.doc .note { margin: 2pt 0 14pt; }
+
+/* ---- Print layout, matched to the college's Word document ----
+   Pages break wherever the margin is reached, inside a row too, as in Word. */
+.doc ~ .doc { break-before: page; }              /* each new course starts on a new page */
+
+/* A4 with these margins gives the same text area as the reference PDF:
+   the Letter-size Word page (25.4mm margins) printed in the middle of A4. */
+@page {
+  size: A4;
+  margin: 34.2mm 22.4mm;
+}
+
+@media print {
+  html, body, #root { margin: 0; padding: 0; background: #fff; }
+  .no-print { display: none !important; }
+  .sheet { padding: 0 !important; margin: 0 !important; width: auto !important; box-shadow: none !important; }
+
+  .doc { font-size: 12pt; line-height: 13.8pt; orphans: 1; widows: 1; }
+  .doc col { width: var(--print); }
+  .doc table { margin-bottom: 15.5pt; }
+  .doc table tfoot.edge td { height: 1px; }           /* without this Chrome drops the line when a row splits */
+  .doc th, .doc td { padding: 0 5.4pt; }
+  .doc .heading th { padding-top: 5pt; height: 21pt; }
+  .doc .note { margin: 0 0 15.5pt; }
+}
