@@ -1,0 +1,21 @@
+/* Login and dashboard screens. Every rule starts with .auth- so the course form is not affected. */
+.auth-nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 20px; background: #1f2a3a; color: #fff; }
+.auth-nav span { margin-left: auto; font-size: 14px; }
+.auth-nav button[aria-pressed='true'] { background: #cfe0f7; }
+.auth-page { max-width: 760px; margin: 24px auto; padding: 0 16px; }
+.auth-narrow { max-width: 340px; }
+.auth-page label { display: block; margin-bottom: 12px; font-size: 14px; }
+.auth-page input { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 7px; border: 1px solid #b8bec7; border-radius: 4px; font: inherit; }
+.auth-card { margin: 16px 0; padding: 16px; background: #fff; border: 1px solid #d5d9df; border-radius: 6px; }
+.auth-card summary { cursor: pointer; }
+.auth-card form { margin-top: 12px; max-width: 340px; }
+.auth-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+form.auth-row label { flex: 1; min-width: 180px; margin: 0; }
+.auth-secret { border-color: #e5c158; background: #fff4d6; }
+.auth-secret h2 { margin-top: 0; font-size: 18px; }
+.auth-secret pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; }
+.auth-button { padding: 6px 14px; border: 1px solid #b8bec7; border-radius: 4px; background: #fff; color: inherit; font-size: 13.33px; text-decoration: none; }
+.auth-table { width: 100%; border-collapse: collapse; background: #fff; }
+.auth-table th, .auth-table td { padding: 8px; border: 1px solid #d5d9df; text-align: left; overflow-wrap: anywhere; }
+.auth-error { flex-basis: 100%; color: #b3261e; }
+.auth-ok { color: #1b6e3c; }
