@@ -8,10 +8,12 @@
   },
   "scripts": {
     "start": "node index.js",
-    "dev": "node --watch index.js"
+    "dev": "node --watch index.js",
+    "create-hod": "node create-hod.js"
   },
   "dependencies": {
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "mongoose": "^9.14.1"
   }
 }

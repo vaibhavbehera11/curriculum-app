@@ -1,20 +1,10 @@
 import dns from 'node:dns'
-import express from 'express'
+import { app } from './app.js'
 import { MONGODB_URI, PORT } from './config.js'
-import { connectDatabase, isDatabaseConnected } from './db.js'
+import { connectDatabase } from './db.js'
 
-// Use public DNS servers so the Atlas address can be looked up
+// Fixes a DNS error when looking up the Atlas address.
 dns.setServers(['8.8.8.8', '1.1.1.1'])
-
-const app = express()
-
-app.get('/api/health', async (req, res) => {
-  const connected = await isDatabaseConnected()
-  res.status(connected ? 200 : 503).json({
-    server: 'ok',
-    database: connected ? 'connected' : 'disconnected',
-  })
-})
 
 app.listen(PORT, (error) => {
   if (error) {
