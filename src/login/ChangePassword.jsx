@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { api } from './api.js'
-import { useSubmit } from './useSubmit.js'
+import { api, useSubmit } from '../shared/api.js'
 
 const empty = { currentPassword: '', newPassword: '', repeat: '' }
 

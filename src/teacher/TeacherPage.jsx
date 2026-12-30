@@ -1,4 +1,4 @@
-import ChangePassword from './ChangePassword.jsx'
+import ChangePassword from '../login/ChangePassword.jsx'
 
 export default function TeacherPage({ user }) {
   return (

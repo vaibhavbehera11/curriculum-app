@@ -1,10 +1,10 @@
 // One-time setup: creates the HOD from HOD_NAME, HOD_EMAIL and HOD_PASSWORD in .env.
 import dns from 'node:dns'
 import mongoose from 'mongoose'
+import { MAX_LENGTH, MIN_LENGTH, hashPassword } from './auth.js'
 import { MONGODB_URI } from './config.js'
 import { connectDatabase } from './db.js'
-import { User } from './models/User.js'
-import { MAX_LENGTH, MIN_LENGTH, hashPassword } from './passwords.js'
+import { User } from './models.js'
 
 dns.setServers(['8.8.8.8', '1.1.1.1']) // same DNS fix as index.js
 

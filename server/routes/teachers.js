@@ -1,9 +1,8 @@
 // Everything here is for the HOD only.
 import { Router } from 'express'
 import mongoose from 'mongoose'
-import { endAllSessions, publicUser, requireLogin, requireRole } from '../auth.js'
-import { User } from '../models/User.js'
-import { generatePassword, hashPassword } from '../passwords.js'
+import { endAllSessions, generatePassword, hashPassword, publicUser, requireLogin, requireRole } from '../auth.js'
+import { User } from '../models.js'
 
 export const teacherRoutes = Router()
 teacherRoutes.use(requireLogin, requireRole('hod'))

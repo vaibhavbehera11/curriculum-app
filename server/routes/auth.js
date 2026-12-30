@@ -1,8 +1,10 @@
 import { Router } from 'express'
 import { rateLimit } from 'express-rate-limit'
-import { dropSession, endAllSessions, endSession, publicUser, requireLogin, startSession } from '../auth.js'
-import { User } from '../models/User.js'
-import { MAX_LENGTH, MIN_LENGTH, checkPassword, hashPassword } from '../passwords.js'
+import {
+  MAX_LENGTH, MIN_LENGTH, checkPassword, dropSession, endAllSessions, endSession,
+  hashPassword, publicUser, requireLogin, startSession,
+} from '../auth.js'
+import { User } from '../models.js'
 
 export const authRoutes = Router()
 

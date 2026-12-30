@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { loadCourse, saveCourse } from './storage.js'
-import { templates } from './templates/index.js'
+import { templates } from '../templates/index.js'
 
-export default function App() {
+export default function CourseForm() {
   const [course, setCourse] = useState(null) // null until loading has finished
   const [status, setStatus] = useState('Draft saved')
 

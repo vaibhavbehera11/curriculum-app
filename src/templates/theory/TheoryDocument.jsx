@@ -1,8 +1,7 @@
-import { average, num, orDash, sum } from '../../shared/calc.js'
+import { average, lines, num, orDash, remove, sum } from '../../shared/helpers.js'
 import { Btn, T } from '../../shared/Editable.jsx'
-import { lines, remove } from '../../shared/lists.js'
 import { Heading, Table } from '../../shared/Table.jsx'
-import { OUTCOMES } from './sampleData.js'
+import { OUTCOMES } from './outcomes.js'
 
 const blankLo = { text: '', topics: '' }
 const blankModule = { title: '', co: '', hours: '', lectures: '', marks: '', u: '-', ap: '-', an: '-', los: [blankLo] }

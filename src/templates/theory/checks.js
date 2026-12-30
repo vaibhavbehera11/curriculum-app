@@ -1,4 +1,4 @@
-import { num, sum } from '../../shared/calc.js'
+import { num, sum } from '../../shared/helpers.js'
 
 export function warnings(c) {
   const list = []

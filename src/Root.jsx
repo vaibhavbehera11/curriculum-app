@@ -1,11 +1,11 @@
 // Decides which screen to show. The server tells us who is logged in and their role.
 import { useCallback, useEffect, useState } from 'react'
-import App from '../App.jsx'
-import { api } from './api.js'
-import './auth.css'
-import HodDashboard from './HodDashboard.jsx'
-import Login from './Login.jsx'
-import TeacherPage from './TeacherPage.jsx'
+import CourseForm from './courses/CourseForm.jsx'
+import { api } from './shared/api.js'
+import './shared/screens.css'
+import HodDashboard from './hod/HodDashboard.jsx'
+import Login from './login/Login.jsx'
+import TeacherPage from './teacher/TeacherPage.jsx'
 
 export default function Root() {
   const [user, setUser] = useState(undefined) // undefined = still checking, null = logged out
@@ -55,7 +55,7 @@ export default function Root() {
       </nav>
       {!isHod && <TeacherPage user={user} />}
       {isHod && page === 'teachers' && <HodDashboard onLoggedOut={loggedOut} />}
-      {isHod && page === 'form' && <App />}
+      {isHod && page === 'form' && <CourseForm />}
     </>
   )
 }

@@ -1,5 +1,3 @@
-export const OUTCOMES = ['PO1','PO2','PO3','PO4','PO5','PO6','PO7','PO8','PSO1','PSO2','PSO3']
-
 export const sampleCourse = {
   "templateType": "theory",
   "academicYear": "2026-27",

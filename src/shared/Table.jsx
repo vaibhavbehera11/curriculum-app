@@ -1,4 +1,4 @@
-import { sum } from './calc.js'
+import { sum } from './helpers.js'
 
 // Every table has the same width. `widths` are the column sizes on screen;
 // `print` are the column sizes (mm) of the college's Word document, used for the PDF.
