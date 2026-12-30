@@ -1,0 +1,17 @@
+{
+  "name": "curriculum-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongoose": "^9.14.1"
+  }
+}
