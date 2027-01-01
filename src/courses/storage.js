@@ -1,19 +1,14 @@
-// All saving and loading goes through here. It uses the browser's localStorage for now;
-// the functions are async so a backend can replace their insides later.
-const STORAGE_KEY = 'curriculum-draft-v1'
+// All course saving and loading goes through here.
+import { api } from '../shared/api.js'
 
-// The saved course, or null if there is none (or it cannot be read).
-// Courses saved before templates existed have no templateType: they are theory courses.
-export async function loadCourse() {
+export const loadCourse = (id) => api(`/courses/${id}`) // { data, version }
+export const saveCourse = (id, data, version) => api(`/courses/${id}/save`, { data, version }) // { version }
+
+// The draft this browser kept before courses were saved in MongoDB. Never deleted.
+export function loadOldDraft() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    return saved && { ...saved, templateType: saved.templateType || 'theory' }
+    return JSON.parse(localStorage.getItem('curriculum-draft-v1'))
   } catch {
     return null
   }
-}
-
-// Rejects if the browser refuses to save.
-export async function saveCourse(course) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(course))
 }

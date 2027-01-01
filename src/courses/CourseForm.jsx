@@ -1,23 +1,57 @@
 import { useEffect, useState } from 'react'
 import { loadCourse, saveCourse } from './storage.js'
+import { useSubmit } from '../shared/api.js'
 import { templates } from '../templates/index.js'
 
-export default function CourseForm() {
+export default function CourseForm({ id, onBack, onDirty }) {
   const [course, setCourse] = useState(null) // null until loading has finished
-  const [status, setStatus] = useState('Draft saved')
+  const [saved, setSaved] = useState(null) // the copy that is in the database
+  const [version, setVersion] = useState(0)
+  const [loadError, setLoadError] = useState('')
+  const dirty = course !== saved
 
   useEffect(() => {
-    loadCourse().then((saved) => setCourse(saved || templates.theory.sample))
-  }, [])
-
-  useEffect(() => {
-    if (!course) return // never save before the saved draft has been loaded
-    saveCourse(course).then(
-      () => setStatus('Draft saved'),
-      () => setStatus('Could not save draft'),
+    loadCourse(id).then(
+      (found) => {
+        setCourse(found.data)
+        setSaved(found.data)
+        setVersion(found.version)
+      },
+      (e) => setLoadError(e.message),
     )
+  }, [id])
+
+  useEffect(() => {
+    onDirty(dirty)
+    if (!dirty) return
+    const warn = (e) => {
+      e.preventDefault()
+      e.returnValue = ''
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [dirty, onDirty])
+
+  useEffect(() => () => onDirty(false), [onDirty])
+
+  useEffect(() => {
+    if (!course) return
+    const before = document.title
     document.title = `${course.code} ${course.title}` // default PDF file name
+    return () => { document.title = before }
   }, [course])
+
+  // Typed text stays on screen if saving fails.
+  const save = useSubmit(async () => {
+    const sending = course
+    try {
+      setVersion((await saveCourse(id, sending, version)).version)
+    } catch (e) {
+      if (e.status === 401) throw new Error('You are logged out. Log in again in a new tab, then click Save here.')
+      throw e
+    }
+    setSaved(sending)
+  })
 
   // Apply one change to a copy of the course.
   const edit = (change) => setCourse((current) => {
@@ -26,19 +60,16 @@ export default function CourseForm() {
     return draft
   })
 
-  if (!course) return null
-
-  const template = templates[course.templateType]
-  const reset = () => {
-    if (window.confirm('Replace your draft with the sample data?')) setCourse((template || templates.theory).sample)
+  const back = () => {
+    if (!dirty || window.confirm('Leave without saving your changes?')) onBack()
   }
 
-  // A draft from a template this version does not have: leave it untouched unless the user resets.
+  const template = course && templates[course.templateType]
   if (!template) {
     return (
       <header className="toolbar">
-        <button onClick={reset}>Reset to sample</button>
-        <span>This draft uses an unknown template: {course.templateType}</span>
+        <button onClick={onBack}>Back</button>
+        <span>{loadError || 'Loading…'}</span>
       </header>
     )
   }
@@ -49,9 +80,10 @@ export default function CourseForm() {
   return (
     <>
       <header className="toolbar no-print">
+        <button onClick={back}>Back</button>
+        <button onClick={save.submit} disabled={save.busy || !dirty}>Save</button>
         <button onClick={() => window.print()}>Export PDF</button>
-        <button onClick={reset}>Reset to sample</button>
-        <span>Click any yellow box to type. {status}</span>
+        <span role="status">{save.error || (dirty ? 'Unsaved changes' : 'Saved')}</span>
       </header>
 
       {problems.length > 0 && (

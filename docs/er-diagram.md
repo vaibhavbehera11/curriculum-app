@@ -44,6 +44,8 @@ erDiagram
     boolean includeInPrint
     int printOrder
     int version
+    boolean assigned
+    object data
   }
   COURSE_OUTCOME {
     string text
@@ -81,7 +83,10 @@ erDiagram
 ```
 
 ## Notes
-- USER and SESSION already exist. COURSE and the parts inside it are planned.
+- USER, SESSION and COURSE exist. The form, including the parts in the other
+  boxes, is stored in the COURSE `data` field. code, title and academicYear are
+  copied out of it. comment, includeInPrint and printOrder are still planned.
+- A teacher sees a course only after `assigned` is true.
 - In MongoDB, USER, SESSION and COURSE are separate collections. The other
   boxes are stored inside their COURSE document.
 - A teacher can have many courses. Each course has one assigned person, who can

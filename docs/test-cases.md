@@ -28,3 +28,13 @@ Run each one after the feature is built.
 | 16 | Two saves at once | HOD and teacher save the same course from two windows | Second save shows an error; nothing is overwritten | | |
 | 17 | Failed save | Stop the server, then save | Error shown; typed text is not lost | | |
 | 18 | Combined PDF | Choose some approved courses and set their order | Only those, in that order, each on a new page | | |
+
+## Course assignment
+
+| # | Test | Steps | Expected result | Actual result | Pass/Fail |
+|---|---|---|---|---|---|
+| 19 | Create | HOD creates a course, types, saves and refreshes | Course and text are still there | | |
+| 20 | Hidden until assigned | Teacher logs in before Assign | Course is not listed | | |
+| 21 | Assign | HOD assigns, teacher refreshes | Course is listed; HOD can no longer change the teacher | | |
+| 22 | Email | HOD clicks Email teacher | Gmail opens with the message filled in | | |
+| 23 | Teacher saves | Teacher fills and saves; HOD opens it | HOD sees the teacher's text | | |

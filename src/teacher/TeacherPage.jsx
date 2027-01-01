@@ -1,10 +1,12 @@
+import Courses from '../courses/Courses.jsx'
 import ChangePassword from '../login/ChangePassword.jsx'
 
-export default function TeacherPage({ user }) {
+export default function TeacherPage({ user, onDirty, onLoggedOut }) {
   return (
-    <main className="auth-page">
-      <h1>Welcome, {user.name}</h1>
-      <ChangePassword />
+    <main>
+      <Courses user={user} onDirty={onDirty} onLoggedOut={onLoggedOut}>
+        <ChangePassword />
+      </Courses>
     </main>
   )
 }

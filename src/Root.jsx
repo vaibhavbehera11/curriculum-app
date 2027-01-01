@@ -1,6 +1,6 @@
 // Decides which screen to show. The server tells us who is logged in and their role.
-import { useCallback, useEffect, useState } from 'react'
-import CourseForm from './courses/CourseForm.jsx'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Courses from './courses/Courses.jsx'
 import { api } from './shared/api.js'
 import './shared/screens.css'
 import HodDashboard from './hod/HodDashboard.jsx'
@@ -11,6 +11,13 @@ export default function Root() {
   const [user, setUser] = useState(undefined) // undefined = still checking, null = logged out
   const [notice, setNotice] = useState('')
   const [page, setPage] = useState('teachers')
+
+  const dirty = useRef(false) // true while a course has unsaved changes
+  const setDirty = useCallback((value) => { dirty.current = value }, [])
+  const canLeave = () => !dirty.current || window.confirm('Leave without saving your changes?')
+  const show = (next) => {
+    if (next !== page && canLeave()) setPage(next)
+  }
 
   useEffect(() => {
     api('/auth/me').then(
@@ -29,6 +36,7 @@ export default function Root() {
   }
   const loggedOut = useCallback(() => setUser(null), [])
   const logout = async () => {
+    if (!canLeave()) return
     try {
       await api('/auth/logout', {})
       setUser(null)
@@ -46,16 +54,18 @@ export default function Root() {
       <nav className="auth-nav no-print">
         {isHod && (
           <>
-            <button type="button" aria-pressed={page === 'teachers'} onClick={() => setPage('teachers')}>Teachers</button>
-            <button type="button" aria-pressed={page === 'form'} onClick={() => setPage('form')}>Course form</button>
+            <button type="button" aria-pressed={page === 'teachers'} onClick={() => show('teachers')}>Teachers</button>
+            <button type="button" aria-pressed={page === 'courses'} onClick={() => show('courses')}>Courses</button>
           </>
         )}
         <span>{user.name}</span>
         <button type="button" onClick={logout}>Log out</button>
       </nav>
-      {!isHod && <TeacherPage user={user} />}
+      {!isHod && <TeacherPage user={user} onDirty={setDirty} onLoggedOut={loggedOut} />}
       {isHod && page === 'teachers' && <HodDashboard onLoggedOut={loggedOut} />}
-      {isHod && page === 'form' && <CourseForm />}
+      {isHod && page === 'courses' && (
+        <main><Courses user={user} onDirty={setDirty} onLoggedOut={loggedOut} /></main>
+      )}
     </>
   )
 }

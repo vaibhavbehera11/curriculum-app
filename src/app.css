@@ -23,3 +23,5 @@ button.active { background: #1f4e8c; border-color: #1f4e8c; color: #fff; }
   td select { width: 100%; border: 0; padding: 0; background: #fff8d6; font: inherit; appearance: none; text-align: center; cursor: pointer; }
   .doc-btn { padding: 0 6px; margin: 2px 2px 2px 0; font: 11px system-ui, sans-serif; color: #1f4e8c; }
 }
+.auth-page select { padding: 6px; font: inherit; }
+form.auth-row label select { display: block; width: 100%; margin-top: 4px; }
